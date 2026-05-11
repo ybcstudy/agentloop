@@ -1,0 +1,29 @@
+# --- secrets ---
+.env
+.env.*
+!.env.example
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+venv/
+
+# --- agentloop runtime ---
+.agentloop/
+*.db
+*.db-journal
+logs/
+*.log
+trace.jsonl
+
+# --- IDE ---
+.idea/
+.vscode/
+.DS_Store

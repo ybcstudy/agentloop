@@ -1,0 +1,79 @@
+# agentloop 配置示例
+# 复制为 ./agentloop.yaml 或 ~/.agentloop/config.yaml
+
+provider:
+  # ---- 三选一 ----
+
+  # (A) OpenAI 官方
+  type: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+
+  # (B) Anthropic Claude
+  # type: anthropic
+  # model: claude-3-5-sonnet-20241022
+  # api_key_env: ANTHROPIC_API_KEY
+
+  # (C) OpenAI 兼容（DeepSeek / Qwen / Moonshot / Ollama / vLLM）
+  # type: openai_compat
+  # model: deepseek-chat
+  # base_url: https://api.deepseek.com/v1
+  # api_key_env: DEEPSEEK_API_KEY
+
+  timeout_s: 60
+  max_retries: 3
+
+budget:
+  max_iterations: 25
+  max_tokens: 200000
+  max_usd: 5.0
+  max_wall_seconds: 600
+
+safety:
+  workspace: "."
+  auto_approve: false
+  shell_allow:
+    - ls
+    - cat
+    - pwd
+    - echo
+    - rg
+    - grep
+    - find
+    - head
+    - tail
+    - wc
+    - python
+    - python3
+    - pip
+    - node
+    - npm
+    - git status
+    - git log
+    - git diff
+  shell_deny:
+    - "rm -rf"
+    - "sudo"
+    - "mkfs"
+    - "dd "
+    - "shutdown"
+    - "reboot"
+    - ":(){"
+    - "curl | sh"
+  require_approval:
+    - shell.exec
+    - fs.write
+    - fs.delete
+
+loop:
+  strategy: function_calling   # function_calling | react | plan_execute
+  parallel_tool_calls: true
+  max_parallel: 4
+  compress_threshold: 0.75
+  keep_recent_turns: 6
+  hitl_fail_threshold: 3
+
+logging:
+  level: INFO
+  dir: "~/.agentloop/logs"
+  trace_jsonl: true
